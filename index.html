@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculator Taxe PFA vs SRL Micro vs Profit 2027 (România) — Excel &amp; PDF Offline | RoTax 2027</title>
+  <meta name="description" content="Compară exact taxele 2027 în România: PFA Sistem Real (CASS max 72 salarii) vs SRL Micro 1% (plafon 100.000 €, dividende 16%, salariu minim 4.325 lei) vs SRL Profit 16% vs CIM. Exportă Excel cu formule live și raport PDF — 100% offline." />
+  <link rel="canonical" href="https://p-valentin.github.io/rotax-2027/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ro_RO" />
+  <meta property="og:title" content="RoTax 2027 — Calculator &amp; Simulator PFA vs SRL Micro vs Profit vs CIM (România)" />
+  <meta property="og:description" content="Actualizat 2027: salariu minim 4.325 lei, dividende 16%, plafon Micro 100.000 €, CASS PFA max 72 salarii. 100% offline în browser + Excel (.xlsx) cu formule live." />
+  <meta property="og:url" content="https://p-valentin.github.io/rotax-2027/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RoTax 2027 — Calculator Fiscal PFA vs SRL România",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "inLanguage": "ro",
+    "url": "https://p-valentin.github.io/rotax-2027/",
+    "offers": {
+      "@type": "Offer",
+      "price": "12.00",
+      "priceCurrency": "EUR",
+      "url": "https://valivali.gumroad.com/l/rotax-2027"
+    },
+    "description": "Simulator fiscal 100% offline pentru România 2027: compară PFA Sistem Real, SRL Micro (1%), SRL Profit (16%) și CIM, cu export Excel (.xlsx) cu formule live și raport PDF."
+  }
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">RT</div>
+        <span>RoTax 2027</span>
+        <span class="offline-pill"><span class="offline-dot"></span>100% Local · Zero Tracking</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-sm" href="https://p-valentin.github.io/invoicebox/ro/" target="_blank" rel="noopener">Convertor e-Factura →</a>
+        <button id="pro-btn" class="btn btn-accent btn-sm" type="button">Activează Pro (€12)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>PFA vs SRL Micro vs SRL Profit vs CIM în 2027 — cu cât rămâi exact în mână?</h1>
+      <p>Simulator fiscal 100% local în browser, actualizat cu regulile 2027 din România. Vezi imediat varianta optimă, diferența față de 2026, curba de break-even și exportă un Excel (.xlsx) cu formule live pe 5 foi.</p>
+      <div class="law-badges">
+        <span class="law-badge">Salariu minim 2027: 4.325 lei</span>
+        <span class="law-badge">Dividende: 16%</span>
+        <span class="law-badge">Plafon Micro 1%: 100.000 €</span>
+        <span class="law-badge">CASS PFA max: 72 salarii (31.140 lei)</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="presets-row">
+        <span>Scenarii rapide:</span>
+        <button type="button" class="preset-btn" data-eur="2500">€2.500/lună</button>
+        <button type="button" class="preset-btn" data-eur="4000">€4.000/lună</button>
+        <button type="button" class="preset-btn" data-eur="5000">€5.000/lună</button>
+        <button type="button" class="preset-btn" data-eur="7500">€7.500/lună</button>
+        <button type="button" class="preset-btn" data-eur="10000">€10.000/lună (&gt;100k €)</button>
+      </div>
+
+      <div class="inputs-grid">
+        <div class="field">
+          <label for="inp-revenue">Venit lunar brut</label>
+          <div class="inline-pair">
+            <input id="inp-revenue" type="number" min="0" step="100" value="5000" />
+            <select id="inp-currency" aria-label="Monedă">
+              <option value="EUR" selected>EUR</option>
+              <option value="RON">RON</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="inp-fx">Curs EUR / RON</label>
+          <input id="inp-fx" type="number" min="1" step="0.01" value="5.00" />
+        </div>
+        <div class="field">
+          <label for="inp-expenses">Cheltuieli deductibile / lună (RON)</label>
+          <input id="inp-expenses" type="number" min="0" step="100" value="1000" />
+        </div>
+        <div class="field">
+          <label for="inp-pfa-acc">Contabilitate PFA / lună (RON)</label>
+          <input id="inp-pfa-acc" type="number" min="0" step="50" value="150" />
+        </div>
+        <div class="field">
+          <label for="inp-srl-acc">Contabilitate SRL / lună (RON)</label>
+          <input id="inp-srl-acc" type="number" min="0" step="50" value="500" />
+        </div>
+        <div class="field">
+          <label for="inp-passive">Alte venituri pasive / an (RON)</label>
+          <input id="inp-passive" type="number" min="0" step="500" value="0" />
+        </div>
+      </div>
+
+      <div class="checks-row">
+        <label><input id="chk-owner-emp" type="checkbox" checked /> Administratorul = angajatul Micro (încasezi net 2.699 lei/lună)</label>
+        <label><input id="chk-salaried" type="checkbox" /> Sunt și salariat CIM în paralel (fără prag minim 6 salarii la CASS PFA)</label>
+        <label><input id="chk-profit-emp" type="checkbox" /> SRL Profit cu 1 salariat (altfel 0 salariați)</label>
+        <label><input id="chk-pensioner" type="checkbox" /> Pensionar (scutit CAS pe PFA)</label>
+      </div>
+    </section>
+
+    <section class="winner-banner">
+      <div>
+        <h2 id="winner-title">Câștigător 2027: ...</h2>
+        <p id="winner-sub"></p>
+      </div>
+      <div class="action-btns">
+        <button id="export-xlsx-btn" class="btn btn-accent" type="button">
+          Exportă Excel 5 Foi cu Formule (.xlsx) <span id="xlsx-pro-tag" class="pill pro-tag">PRO</span>
+        </button>
+        <button id="export-pdf-btn" class="btn" type="button">
+          Raport PDF Contabil <span id="pdf-pro-tag" class="pill pro-tag">PRO</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="micro-warning" class="warn-banner hidden"></div>
+
+    <section id="cards-grid" class="cards-grid"></section>
+
+    <section class="panel">
+      <h2 style="margin:0 0 8px; font-size:17px;">Curba Break-Even 2027: Venit Net Anual (RON) în funcție de Facturarea Lunară (€1.5k – €15k)</h2>
+      <div class="chart-legend">
+        <span><span class="dot" style="background:#10b981;"></span>PFA Sistem Real</span>
+        <span><span class="dot" style="background:#f59e0b;"></span>SRL Micro (1% până la 100k €)</span>
+        <span><span class="dot" style="background:#6366f1;"></span>SRL Profit (16%)</span>
+        <span><span class="dot" style="background:#94a3b8;"></span>CIM (Salariat echivalent)</span>
+      </div>
+      <div class="svg-wrap">
+        <svg id="breakeven-svg" viewBox="0 0 760 260" role="img" aria-label="Grafic comparativ net anual 2027"></svg>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin:0 0 10px; font-size:17px;">Tabel Praguri 2027 (€1.500 – €15.000 / lună)</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Brut / lună</th>
+              <th>Brut / an</th>
+              <th class="num">PFA Net/an</th>
+              <th class="num">Micro Net/an</th>
+              <th class="num">Profit Net/an</th>
+              <th class="num">CIM Net/an</th>
+              <th>Optim 2027</th>
+              <th class="num">Economie vs #2</th>
+            </tr>
+          </thead>
+          <tbody id="sweep-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin:0 0 10px; font-size:17px;">Calendar Estimativ Plăți ANAF 2027</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Termen</th>
+              <th>Obligație / Declarație</th>
+              <th class="num">PFA</th>
+              <th class="num">SRL Micro</th>
+              <th class="num">SRL Profit</th>
+            </tr>
+          </thead>
+          <tbody id="cal-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="faq-grid">
+      <div class="faq-card">
+        <h3>Ce se schimbă în 2027 față de 2026?</h3>
+        <p>Salariul minim crește la <strong>4.325 lei</strong> (creștere automată a plafoanelor CAS/CASS), plafonul maxim CASS pe PFA urcă la <strong>72 salarii minime (31.140 lei)</strong>, impozitul pe dividende rămâne <strong>16%</strong>, iar Micro are cotă unică <strong>1%</strong> sub 100.000 € cu minim 1 salariat.</p>
+      </div>
+      <div class="faq-card">
+        <h3>Ce include RoTax 2027 Pro (€12 o singură dată)?</h3>
+        <p>Primești instant: (1) <strong>Fișier Excel (.xlsx) pe 5 foi cu formule live</strong> (modifici venitul sau cursul și se recalculează tot), (2) <strong>Raport PDF curat</strong> de trimis contabilului, (3) <strong>Copie HTML 100% offline</strong> pe care o păstrezi pe calculator.</p>
+      </div>
+      <div class="faq-card">
+        <h3>Datele mele sunt trimise pe vreun server?</h3>
+        <p>Nu. Toate calculele și generarea Excel-ului rulează local în memoria browserului tău. Zero cookie-uri, zero tracking, zero cont necesar.</p>
+      </div>
+    </section>
+
+    <section class="cross-promo">
+      <div>
+        <strong>Primești facturi XML / ZIP din ANAF SPV e-Factura?</strong> Încearcă și <strong>InvoiceBox</strong> — convertește arhivele ZIP ANAF în Excel (4 foi) și PDF 100% offline.
+      </div>
+      <a class="btn btn-primary btn-sm" href="https://p-valentin.github.io/invoicebox/ro/" target="_blank" rel="noopener">Deschide InvoiceBox →</a>
+    </section>
+
+    <footer class="site-footer">
+      Utilitar cu scop informativ bazat pe Codul Fiscal actualizat pentru 2026–2027 — confirmați deciziile fiscale cu un contabil autorizat CECCAR. Zero cookie-uri, zero tracking.
+    </footer>
+  </main>
+
+  <div id="pro-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-title">RoTax 2027 Pro — €12 (o singură dată)</h3>
+        <button id="modal-close" class="close-x" type="button" aria-label="Închide">&times;</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-top:0;">
+        Fără abonament. Deblochează exportul <strong>Excel (.xlsx) pe 5 foi cu formule live</strong> (Input, Comparație 2027, Delta 2026 vs 2027, Praguri Break-Even, Calendar ANAF), <strong>Raportul PDF</strong> și primești pe Gumroad și șablonul Excel + versiunea HTML offline.
+      </p>
+
+      <a id="gumroad-buy-link" class="btn btn-accent" style="width:100%; justify-content:center; padding:11px 16px;" href="#" target="_blank" rel="noopener">Cumpără RoTax 2027 Pro (€12) →</a>
+      <a id="gumroad-bundle-link" class="btn" style="width:100%; justify-content:center; padding:10px 16px; margin-top:8px;" href="#" target="_blank" rel="noopener">Sau Pachet Freelancer RO 2027 (RoTax + InvoiceBox) — €19 →</a>
+
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+        <label for="license-key-input" style="font-size:12px; font-weight:600; color:var(--muted);">Ai deja o cheie de licență Gumroad?</label>
+        <div class="license-form">
+          <input id="license-key-input" type="text" placeholder="Introdu cheia de licență..." />
+          <button id="activate-key-btn" class="btn btn-primary" type="button">Activează</button>
+        </div>
+        <div id="license-msg" class="form-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
