@@ -1,7 +1,7 @@
 // Client-side Gumroad license verification for RoTax 2027 Pro
 
 export const LICENSE_CONFIG = {
-  GUMROAD_PRODUCT_ID: '',
+  GUMROAD_PRODUCT_ID: 'jSSbgnela9gqmumFzKoGIQ==',
   GUMROAD_CHECKOUT_URL: 'https://valivali.gumroad.com/l/rotax-2027',
   BUNDLE_CHECKOUT_URL: 'https://valivali.gumroad.com/l/freelancer-ro-2027',
   STORAGE_KEY: 'rotax_2027_pro_v1',
